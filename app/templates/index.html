@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Smart Calculator</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+    <main class="page-container">
+
+        <section class="calculator-card">
+
+            <div class="header">
+
+                <div>
+                    <p class="eyebrow">Platform Engineering Demo</p>
+                    <h1>Smart Calculator</h1>
+                    <p class="subtitle">
+                        Calculate, verify and track your results.
+                    </p>
+                </div>
+
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    Application Online
+                </div>
+
+            </div>
+
+            <div class="environment-bar">
+                <span>
+                    Environment:
+                    <strong>{{ environment }}</strong>
+                </span>
+
+                <span>
+                    Version:
+                    <strong>{{ version }}</strong>
+                </span>
+            </div>
+
+            <div class="calculator-layout">
+
+                <section class="calculator-panel">
+
+                    <div class="display-area">
+
+                        <div id="expression" class="expression">
+                            Ready to calculate
+                        </div>
+
+                        <div id="result" class="result">
+                            0
+                        </div>
+
+                    </div>
+
+                    <div class="input-grid">
+
+                        <div class="input-group">
+                            <label for="firstNumber">
+                                First number
+                            </label>
+
+                            <input
+                                id="firstNumber"
+                                type="number"
+                                step="any"
+                                placeholder="Example: 2"
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="secondNumber">
+                                Second number
+                            </label>
+
+                            <input
+                                id="secondNumber"
+                                type="number"
+                                step="any"
+                                placeholder="Example: 5"
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="operation-grid">
+
+                        <button
+                            class="operation-button"
+                            data-operation="+"
+                        >
+                            <span>+</span>
+                            Add
+                        </button>
+
+                        <button
+                            class="operation-button"
+                            data-operation="-"
+                        >
+                            <span>−</span>
+                            Subtract
+                        </button>
+
+                        <button
+                            class="operation-button"
+                            data-operation="*"
+                        >
+                            <span>×</span>
+                            Multiply
+                        </button>
+
+                        <button
+                            class="operation-button"
+                            data-operation="/"
+                        >
+                            <span>÷</span>
+                            Divide
+                        </button>
+
+                    </div>
+
+                    <div class="advanced-section">
+
+                        <h2>Advanced calculations</h2>
+
+                        <div class="advanced-grid">
+
+                            <button
+                                id="squareRootButton"
+                                class="secondary-button"
+                            >
+                                √ Square root of first number
+                            </button>
+
+                            <button
+                                id="percentageButton"
+                                class="secondary-button"
+                            >
+                                First number % of second number
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="action-row">
+
+                        <button
+                            id="exampleButton"
+                            class="example-button"
+                        >
+                            Load 2 + 5 example
+                        </button>
+
+                        <button
+                            id="clearButton"
+                            class="clear-button"
+                        >
+                            Clear
+                        </button>
+
+                    </div>
+
+                    <div
+                        id="message"
+                        class="message"
+                        aria-live="polite"
+                    ></div>
+
+                </section>
+
+                <aside class="history-panel">
+
+                    <div class="history-header">
+
+                        <div>
+                            <p class="eyebrow">Recent activity</p>
+                            <h2>Calculation history</h2>
+                        </div>
+
+                        <button
+                            id="clearHistoryButton"
+                            class="text-button"
+                        >
+                            Clear history
+                        </button>
+
+                    </div>
+
+                    <div id="historyList" class="history-list">
+
+                        <div class="empty-history">
+                            <div class="empty-icon">∑</div>
+
+                            <p>No calculations yet.</p>
+
+                            <span>
+                                Your recent results will appear here.
+                            </span>
+                        </div>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script
+        src="{{ url_for('static', filename='script.js') }}"
+    ></script>
+
+</body>
+</html>
